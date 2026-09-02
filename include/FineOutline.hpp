@@ -7,6 +7,7 @@
 #include <ccTypes.h>
 #include "Enums.hpp"
 
+#undef MY_MOD_ID
 #define MY_MOD_ID "alphalaneous.fine_outline"
 
 namespace alpha::fine_outline {

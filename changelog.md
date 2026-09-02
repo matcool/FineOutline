@@ -1,3 +1,6 @@
+# 1.4.9
+- Fix fullscreen issues by using cocos's shader cache
+
 # 1.4.8
 - Fix outline being invisible
 - Fix outline not showing on opposite player's death effect in dual
