@@ -1,8 +1,8 @@
 #include "PlayLayer.hpp"
 #include "../FineOutline.hpp"
 
-bool MyPlayLayer::init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-    if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+bool MyPlayLayer::init(GJGameLevel* level, bool dontCreateObjects) {
+    if (!PlayLayer::init(level, dontCreateObjects)) return false;
 
     schedule(schedule_selector(MyPlayLayer::checkGlobed));
     return true;

@@ -1,7 +1,7 @@
 #include "GJScoreCell.hpp"
 #include "../FineOutline.hpp"
-#include <hiimjasmine00.user_data_api/include/Events.hpp>
-#include <hiimjasmine00.user_data_api/include/UserDataAPI.hpp>
+// #include <hiimjasmine00.user_data_api/include/Events.hpp>
+// #include <hiimjasmine00.user_data_api/include/UserDataAPI.hpp>
 
 void MyGJScoreCell::loadFromScore(GJUserScore* userScore) {
     GJScoreCell::loadFromScore(userScore);
@@ -15,9 +15,9 @@ void MyGJScoreCell::loadFromScore(GJUserScore* userScore) {
         alpha::fine_outline::impl::setOutlineColor(player, alpha::fine_outline::impl::getColor(alpha::fine_outline::PlayerIcon::ONE));
     }
     else {
-        user_data::handleScoreCell(this, [player = Ref(player)] (GJUserScore* score) {
-            if (!player || !score) return;
-            alpha::fine_outline::impl::setOutlineColorOnline("player-1-color", score, player);
-        });
+        // user_data::handleScoreCell(this, [player = Ref(player)] (GJUserScore* score) {
+        //     if (!player || !score) return;
+        //     alpha::fine_outline::impl::setOutlineColorOnline("player-1-color", score, player);
+        // });
     }
 }

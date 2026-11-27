@@ -5,7 +5,7 @@
 #include "hooks/PlayerObject.hpp"
 #include "ShaderCache.hpp"
 #include "../include/Enums.hpp"
-#include <hiimjasmine00.user_data_api/include/UserDataAPI.hpp>
+// #include <hiimjasmine00.user_data_api/include/UserDataAPI.hpp>
 
 using namespace geode::prelude;
 
@@ -168,23 +168,23 @@ namespace alpha::fine_outline {
         }
 
         inline void setOutlineColorOnline(std::string_view id, CCNode* node, SimplePlayer* player) {
-            auto valueRes = user_data::get(node);
-            if (!valueRes) return;
+            // auto valueRes = user_data::get(node);
+            // if (!valueRes) return;
 
-            auto value = valueRes.unwrap();
-            if (!value.isObject()) return;
+            // auto value = valueRes.unwrap();
+            // if (!value.isObject()) return;
 
-            auto colorStr = value[id];
-            if (!colorStr.isString()) return;
+            // auto colorStr = value[id];
+            // if (!colorStr.isString()) return;
 
-            auto hexRes = colorStr.asString();
-            if (!hexRes) return;
+            // auto hexRes = colorStr.asString();
+            // if (!hexRes) return;
 
-            auto colorRes = cc3bFromHexString(hexRes.unwrap());
-            if (!colorRes) return;
+            // auto colorRes = cc3bFromHexString(hexRes.unwrap());
+            // if (!colorRes) return;
 
-            auto color = colorRes.unwrap();
-            alpha::fine_outline::impl::setOutlineColor(player, color);
+            // auto color = colorRes.unwrap();
+            // alpha::fine_outline::impl::setOutlineColor(player, color);
         }
     }
 

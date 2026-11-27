@@ -1,7 +1,6 @@
 #pragma once
 
-#include <Geode/loader/Event.hpp>
-#include <Geode/loader/Dispatch.hpp>
+#include <Geode/loader/EventExport.hpp>
 #include <Geode/binding/PlayerObject.hpp>
 #include <Geode/binding/SimplePlayer.hpp>
 #include <ccTypes.h>
@@ -13,23 +12,12 @@
 namespace alpha::fine_outline {
 
     namespace internal {
-        inline void _setOutlineColorPlayerObject(PlayerObject* player, const cocos2d::ccColor3B& color)
-        GEODE_EVENT_EXPORT_NORES(&_setOutlineColorPlayerObject, (player, color));
-
-        inline cocos2d::ccColor3B _getOutlineColorPlayerObject(PlayerObject* player)
-        GEODE_EVENT_EXPORT_NORES(&_getOutlineColorPlayerObject, (player));
-
-        inline void _updateOutlinePlayerObject(PlayerObject* player)
-        GEODE_EVENT_EXPORT_NORES(&_updateOutlinePlayerObject, (player));
-
-        inline void _setOutlineColorSimplePlayer(SimplePlayer* player, const cocos2d::ccColor3B& color)
-        GEODE_EVENT_EXPORT_NORES(&_setOutlineColorSimplePlayer, (player, color));
-        
-        inline cocos2d::ccColor3B _getOutlineColorSimplePlayer(SimplePlayer* player)
-        GEODE_EVENT_EXPORT_NORES(&_getOutlineColorSimplePlayer, (player));
-
-        inline void _updateOutlineSimplePlayer(SimplePlayer* player)
-        GEODE_EVENT_EXPORT_NORES(&_updateOutlineSimplePlayer, (player));
+        GEODE_EVENT_EXPORT(void, _setOutlineColorPlayerObject, (PlayerObject* player, const cocos2d::ccColor3B& color), (player, color));
+        GEODE_EVENT_EXPORT(cocos2d::ccColor3B, _getOutlineColorPlayerObject, (PlayerObject* player), (player));
+        GEODE_EVENT_EXPORT(void, _updateOutlinePlayerObject, (PlayerObject* player), (player));
+        GEODE_EVENT_EXPORT(void, _setOutlineColorSimplePlayer, (SimplePlayer* player, const cocos2d::ccColor3B& color), (player, color));
+        GEODE_EVENT_EXPORT(cocos2d::ccColor3B, _getOutlineColorSimplePlayer, (SimplePlayer* player), (player));
+        GEODE_EVENT_EXPORT(void, _updateOutlineSimplePlayer, (SimplePlayer* player), (player));
     }
 
     template<class T>
@@ -72,42 +60,33 @@ namespace alpha::fine_outline {
     }
 
     /// Check if the 2 player icons are separate with the "Separate Dual Icons" mod
-    inline bool isSeparate()
-    GEODE_EVENT_EXPORT_NORES(&isSeparate, ());
+    GEODE_EVENT_EXPORT(bool, isSeparate, (), ());
 
     /// Check if the second player is being edited in the Garage with the "Separate Dual Icons" mod
-    inline bool isEditingP2()
-    GEODE_EVENT_EXPORT_NORES(&isEditingP2, ());
+    GEODE_EVENT_EXPORT(bool, isEditingP2, (), ());
 
     /// Returns true if the player icon type is using a custom color rather than a color index
     /// By default, it gets the selected icon's color if Separate dual icons is installed
-    inline bool usesCustomColor(alpha::fine_outline::PlayerIcon player = alpha::fine_outline::PlayerIcon::SELECTED)
-    GEODE_EVENT_EXPORT_NORES(&usesCustomColor, (player));
+    GEODE_EVENT_EXPORT(bool, usesCustomColor, (alpha::fine_outline::PlayerIcon player = alpha::fine_outline::PlayerIcon::SELECTED), (player));
 
     /// Set if the player icon type is using a custom color rather than a color index
-    inline void useCustomColor(alpha::fine_outline::PlayerIcon player, bool use)
-    GEODE_EVENT_EXPORT_NORES(&useCustomColor, (player, use));
+    GEODE_EVENT_EXPORT(void, useCustomColor, (alpha::fine_outline::PlayerIcon player, bool use), (player, use));
 
     /// Returns the custom color set for a player icon type
     /// By default, it gets the selected icon's color if Separate dual icons is installed
-    inline cocos2d::ccColor3B getCustomColor(alpha::fine_outline::PlayerIcon player = alpha::fine_outline::PlayerIcon::SELECTED)
-    GEODE_EVENT_EXPORT_NORES(&getCustomColor, (player));
+    GEODE_EVENT_EXPORT(cocos2d::ccColor3B, getCustomColor, (alpha::fine_outline::PlayerIcon player = alpha::fine_outline::PlayerIcon::SELECTED), (player));
 
     /// Sets the custom color for a player icon type
-    inline void setCustomColor(alpha::fine_outline::PlayerIcon player, const cocos2d::ccColor3B& color)
-    GEODE_EVENT_EXPORT_NORES(&setCustomColor, (player, color));
+    GEODE_EVENT_EXPORT(void, setCustomColor, (alpha::fine_outline::PlayerIcon player, const cocos2d::ccColor3B& color), (player, color));
 
     /// Gets the color index for a player icon type
     /// By default, it gets the selected icon's color if Separate dual icons is installed
-    inline int getColorIndex(alpha::fine_outline::PlayerIcon player = alpha::fine_outline::PlayerIcon::SELECTED)
-    GEODE_EVENT_EXPORT_NORES(&getColorIndex, (player));
+    GEODE_EVENT_EXPORT(int, getColorIndex, (alpha::fine_outline::PlayerIcon player = alpha::fine_outline::PlayerIcon::SELECTED), (player));
 
     /// Sets the color index for a player icon type
-    inline void setColorIndex(alpha::fine_outline::PlayerIcon player, int color)
-    GEODE_EVENT_EXPORT_NORES(&setColorIndex, (player, color));
+    GEODE_EVENT_EXPORT(void, setColorIndex, (alpha::fine_outline::PlayerIcon player, int color), (player, color));
 
     /// Gets the color for a player icon type (returns the custom one if custom, else returns the color for color index)
     /// By default, it gets the selected icon's color if Separate dual icons is installed
-    inline cocos2d::ccColor3B getColor(alpha::fine_outline::PlayerIcon player = alpha::fine_outline::PlayerIcon::SELECTED)
-    GEODE_EVENT_EXPORT_NORES(&getColor, (player));
+    GEODE_EVENT_EXPORT(cocos2d::ccColor3B, getColor, (alpha::fine_outline::PlayerIcon player = alpha::fine_outline::PlayerIcon::SELECTED), (player));
 }

@@ -1,7 +1,7 @@
 #include "ProfilePage.hpp"
 #include "../FineOutline.hpp"
-#include <hiimjasmine00.user_data_api/include/Events.hpp>
-#include <hiimjasmine00.user_data_api/include/UserDataAPI.hpp>
+// #include <hiimjasmine00.user_data_api/include/Events.hpp>
+// #include <hiimjasmine00.user_data_api/include/UserDataAPI.hpp>
 
 void MyProfilePage::getUserInfoFinished(GJUserScore* p0) {
     ProfilePage::getUserInfoFinished(p0);
@@ -14,7 +14,7 @@ void MyProfilePage::getUserInfoFinished(GJUserScore* p0) {
         data["player-1-color"] = cc3bToHexString(alpha::fine_outline::impl::getColor(alpha::fine_outline::PlayerIcon::ONE));
         data["player-2-color"] = cc3bToHexString(alpha::fine_outline::impl::getColor(alpha::fine_outline::PlayerIcon::TWO));
 
-        user_data::upload(data);
+        // user_data::upload(data);
     }
 
     auto playerMenu = m_mainLayer->getChildByID("player-menu");
@@ -56,16 +56,16 @@ void MyProfilePage::refreshIcons() {
         return;
     }
 
-    auto playerMenu = m_mainLayer->getChildByID("player-menu");
-    if (!playerMenu) return;
+    // auto playerMenu = m_mainLayer->getChildByID("player-menu");
+    // if (!playerMenu) return;
 
-    auto valueRes = user_data::get<matjson::Value>(m_score);
-    if (!valueRes) return;
+    // auto valueRes = user_data::get<matjson::Value>(m_score);
+    // if (!valueRes) return;
 
-    auto value = valueRes.unwrap();
-    if (!value.isObject()) return;
+    // auto value = valueRes.unwrap();
+    // if (!value.isObject()) return;
 
-    setPlayerOutline(value["player-1-color"], playerMenu);
+    // setPlayerOutline(value["player-1-color"], playerMenu);
     // maybe one day we will see separate dual icons using user data api... I am prepared
 }
 
@@ -78,20 +78,9 @@ void MyProfilePage::loadPageFromUserInfo(GJUserScore* score) {
     ProfilePage::loadPageFromUserInfo(score);
     refreshIcons();
 
-    user_data::handleProfilePage(this, [self = Ref(this)] (GJUserScore* score) {
-        self->refreshIcons();
-    });
-}
-
-void MyProfilePage::toggleShip(CCObject* sender) {
-    ProfilePage::toggleShip(sender);
-
-    auto playerMenu = m_mainLayer->getChildByID("player-menu");
-    if (auto shipNode = playerMenu->getChildByID("player-ship")) {
-        if (auto player = shipNode->getChildByType<SimplePlayer>(0)) {
-            alpha::fine_outline::impl::updateOutline(player);
-        }
-    }
+    // user_data::handleProfilePage(this, [self = Ref(this)] (GJUserScore* score) {
+    //     self->refreshIcons();
+    // });
 }
 
 void MyProfilePage::setOutlineColor(bool p2) {

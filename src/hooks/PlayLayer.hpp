@@ -8,6 +8,6 @@ using namespace geode::prelude;
 class GlobedSimplePlayer : public CCNode {};
 
 class $modify(MyPlayLayer, PlayLayer) {
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects);
+    bool init(GJGameLevel* level, bool dontCreateObjects);
     void checkGlobed(float dt);
 };
