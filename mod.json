@@ -1,5 +1,5 @@
 {
-	"geode": "6.0.0",
+	"geode": "6.1.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
@@ -8,7 +8,7 @@
 	},
 	"id": "mat.finest_outline",
 	"name": "Finest Outline",
-	"version": "v1.5.0",
+	"version": "v1.5.1",
 	"developer": "mat",
 	"description": "Change the black outline color of icons!",
 	"dependencies": {
